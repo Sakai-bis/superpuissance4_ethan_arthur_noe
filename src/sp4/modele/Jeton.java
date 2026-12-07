@@ -9,5 +9,13 @@ package sp4.modele;
  * @author Surface Pro 7 Plus
  */
 public class Jeton {
+    public String couleur;
+    
+    public Jeton (String couleur){
+        this.couleur = couleur;
+    }
+            
+    
+    
     
 }
