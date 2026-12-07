@@ -15,6 +15,9 @@ public class Jeton {
         this.couleur = couleur;
     }
             
+    public String getCouleur(){
+        return couleur;
+    }
     
     
     
