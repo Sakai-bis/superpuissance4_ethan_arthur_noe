@@ -4,10 +4,6 @@
  */
 package sp4.console;
 
-/**
- *
- * @author Surface Pro 7 Plus
- */
 public class MainConsole {
     
 }
