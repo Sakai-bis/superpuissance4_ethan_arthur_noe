@@ -33,9 +33,9 @@ public class PlateauDeJeu {
     }
 
     public int trouverLigneDisponible(int colonne) {
-        for (int l = 0; l < NB_LIGNES; l++) {      
-            if (!cellules[l][colonne].estOccupee()) {
-                return l;
+        for (int L = 0; L < NB_LIGNES; L++) {      
+            if (!cellules[L][colonne].estOccupee()) {
+                return L;
             }
         }
         return -1;                                
