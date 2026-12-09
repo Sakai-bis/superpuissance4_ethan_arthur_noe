@@ -5,5 +5,6 @@
 package sp4.console;
 
 public class MainConsole {
+   
     
 }
