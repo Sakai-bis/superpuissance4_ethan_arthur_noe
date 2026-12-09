@@ -10,8 +10,8 @@ import java.util.ArrayList;
  * @author Surface Pro 7 Plus
  */
 public class Joueur {
-    private String nom;
-    private String couleur;
+    private final String nom;
+    private final String couleur;
     private ArrayList<Jeton> jetons = new ArrayList<>();
 
     public Joueur(String nom, String couleur) {
@@ -31,4 +31,8 @@ public class Joueur {
     public int getNombreJetons() {
         return jetons.size();
     }
+    Jeton retirerJetonReserve() {
+        return jetons.remove(jetons.size() - 1);
+    }
+
 }
