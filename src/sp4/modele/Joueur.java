@@ -12,15 +12,23 @@ import java.util.ArrayList;
 public class Joueur {
     private String nom;
     private String couleur;
-    
+    private ArrayList<Jeton> jetons = new ArrayList<>();
 
-
-    
-    public Joueur(String nom, String couleur){
+    public Joueur(String nom, String couleur) {
         this.nom = nom;
-        this.couleur = couleur ;
-        for (int i = 0; i>24;i++){
-             jetons.add(new Jeton(couleur));
+        this.couleur = couleur;
+        for (int i = 0; i < 24; i++) {
+            jetons.add(new Jeton(couleur));
+        }
     }
 
+    public String getNom() {
+        return nom;
+    }
+    public String getCouleur() {
+        return couleur;
+    }
+    public int getNombreJetons() {
+        return jetons.size();
+    }
 }
