@@ -4,13 +4,13 @@
  */
 package sp4.console;
 
-import sp4.modele.PlateauDuJeu;
+import sp4.modele.PlateauDeJeu;
 import sp4.modele.CelluleDeGrille;
 public class MainConsole {
     
 
 
-    public static void afficherPlateau(PlateauDuJeu plateau) {
+    public static void afficherPlateau(PlateauDeJeu plateau) {
 
         for (int ligne = 5; ligne >= 0; ligne--) {
 
@@ -41,7 +41,7 @@ public class MainConsole {
 
     public static void main(String[] args) {
 
-        PlateauDuJeu plateau = new PlateauDuJeu();
+        PlateauDeJeu plateau = new PlateauDeJeu();
 
         afficherPlateau(plateau);
     }
