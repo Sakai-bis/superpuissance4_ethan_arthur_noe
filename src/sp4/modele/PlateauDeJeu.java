@@ -16,8 +16,8 @@ public class PlateauDeJeu {
 
     public PlateauDeJeu() {
         cellules = new CelluleDeGrille[NB_LIGNES][NB_COLONNES];
-        for (int L = 0; L < NB_LIGNES; L=+1) {
-            for (int c = 0; c < NB_COLONNES; c=+1) {
+        for (int L = 0; L < NB_LIGNES; L+=1) {
+            for (int c = 0; c < NB_COLONNES; c+=1) {
                 cellules[L][c] = new CelluleDeGrille();  
             }
         }
@@ -33,7 +33,7 @@ public class PlateauDeJeu {
     }
 
     public int trouverLigneDisponible(int colonne) {
-        for (int L = 0; L < NB_LIGNES; L++) {      
+        for (int L = 0; L < NB_LIGNES; L+=1) {      
             if (!cellules[L][colonne].estOccupee()) {
                 return L;
             }
