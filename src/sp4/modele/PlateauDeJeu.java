@@ -42,3 +42,52 @@ public class PlateauDeJeu {
     }
 }
     
+public boolean aAlignement(String couleur) {
+
+    int[][] directions = {
+        {0, 1},   // horizontal
+        {1, 0},   // vertical
+        {1, 1},   // diagonale montante
+        {1, -1}   // diagonale descendante
+    };
+
+    for (int ligne = 0; ligne < 6 ; ligne++) {
+
+        for (int colonne = 0; colonne < 7; colonne++) {
+
+            CelluleDeGrille cellule = cellules[ligne][colonne];
+
+            if (!cellule.estOccupee()) {
+                continue;
+            }
+
+            if (!cellule.getJeton().getCouleur().equals(couleur)) {
+                continue;
+            }
+
+            for (int[] direction : directions) {
+
+                int compteur = 1;
+
+                int l = ligne + direction[0];
+                int c = colonne + direction[1];
+
+                while (estDansPlateau(l, c)
+                        && cellules[l][c].estOccupee()
+                        && cellules[l][c].getJeton().getCouleur().equals(couleur)) {
+
+                    compteur++;
+
+                    if (compteur >= 4) {
+                        return true;
+                    }
+
+                    l += direction[0];
+                    c += direction[1];
+                }
+            }
+        }
+    }
+
+    return false;
+}
