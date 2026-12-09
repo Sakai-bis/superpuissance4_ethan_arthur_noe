@@ -11,8 +11,8 @@ import java.util.ArrayList;
  */
 public class Joueur {
     private String nom;
-    private final String couleur;
-    private final ArrayList<Jeton> jetons = new ArrayList<>();
+    private String couleur;
+    private ArrayList<Jeton> jetons = new ArrayList<>();
 
     public Joueur(String nom, String couleur) {
         this.nom = nom;
@@ -22,7 +22,13 @@ public class Joueur {
         }
     }
 
-    public String getNom() { return nom; }
-    public String getCouleur() { return couleur; }
-    public int getNombreJetons() { return jetons.size(); }
+    public String getNom() {
+        return nom;
+    }
+    public String getCouleur() {
+        return couleur;
+    }
+    public int getNombreJetons() {
+        return jetons.size();
+    }
 }
