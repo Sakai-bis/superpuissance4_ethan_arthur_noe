@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Surface Pro 7 Plus
+ * @author Surface Pro 7 Plu
  */
 public class Joueur {
     private final String nom;
