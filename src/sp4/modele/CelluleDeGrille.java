@@ -11,9 +11,13 @@ package sp4.modele;
 public class CelluleDeGrille {
 
     private Jeton jeton;
+    private boolean trouNoir;
+    private boolean desintegrateur;
 
     public CelluleDeGrille() {
         jeton = null;
+        trouNoir = false;
+        desintegrateur = false;
     }
 
     public Jeton getJeton() {
@@ -27,17 +31,36 @@ public class CelluleDeGrille {
     void placerJeton(Jeton jeton) {
         this.jeton = jeton;
     }
-    private boolean trouNoir;
 
-public boolean aTrouNoir() {
-    return trouNoir;
-}
+    /** Libère la cellule occupée et renvoie le jeton qui s'y trouvait. */
+    Jeton retirerJeton() {
+        Jeton retire = jeton;
+        jeton = null;
+        return retire;
+    }
 
-void placerTrouNoir() {
-    trouNoir = true;
-}
+    public boolean aTrouNoir() {
+        return trouNoir;
+    }
 
-void retirerTrouNoir() {
-    trouNoir = false;
-}
+    void placerTrouNoir() {
+        trouNoir = true;
+    }
+
+    void retirerTrouNoir() {
+        trouNoir = false;
+    }
+
+    /** Vrai si un bonus est présent, y compris caché derrière un trou noir. */
+    public boolean aDesintegrateur() {
+        return desintegrateur;
+    }
+
+    void placerDesintegrateur() {
+        desintegrateur = true;
+    }
+
+    void retirerDesintegrateur() {
+        desintegrateur = false;
+    }
 }

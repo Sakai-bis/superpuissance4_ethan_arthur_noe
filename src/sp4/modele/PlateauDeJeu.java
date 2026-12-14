@@ -38,7 +38,20 @@ public class PlateauDeJeu {
                 return L;
             }
         }
-        return -1;                                
+        return -1;
+    }
+
+    /**
+     * Retire le jeton de la cible occupée, puis fait descendre d'une ligne
+     * chaque jeton du dessus. Seules les références aux jetons bougent :
+     * les cellules et leurs effets restent en place.
+     */
+    Jeton retirerJetonEtTasser(int ligne, int colonne) {
+        Jeton retire = cellules[ligne][colonne].retirerJeton();
+        for (int L = ligne; L + 1 < NB_LIGNES && cellules[L + 1][colonne].estOccupee(); L++) {
+            cellules[L][colonne].placerJeton(cellules[L + 1][colonne].retirerJeton());
+        }
+        return retire;
     }
 
     
@@ -51,9 +64,9 @@ public boolean aAlignement(String couleur) {
         {1, -1}   // diagonale descendante
     };
 
-    for (int ligne = 0; ligne < 6 ; ligne++) {
+    for (int ligne = 0; ligne < NB_LIGNES; ligne++) {
 
-        for (int colonne = 0; colonne < 7; colonne++) {
+        for (int colonne = 0; colonne < NB_COLONNES; colonne++) {
 
             CelluleDeGrille cellule = cellules[ligne][colonne];
 
