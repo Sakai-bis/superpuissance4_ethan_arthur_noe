@@ -21,11 +21,7 @@ public class Partie {
         placerEffets(hasard);
     }
 
-    /**
-     * Numérote les 42 positions et les mélange. Les cinq premières reçoivent un
-     * trou noir, dont les deux premières un bonus caché. Les trois suivantes
-     * (indices 5 à 7), donc sans trou noir, reçoivent les bonus visibles.
-     */
+
     private void placerEffets(Random hasard) {
         ArrayList<Integer> positions = new ArrayList<>();
         for (int i = 0; i < PlateauDeJeu.NB_LIGNES * PlateauDeJeu.NB_COLONNES; i++) {
@@ -40,7 +36,6 @@ public class Partie {
         }
     }
 
-    /** Position numérotée : quotient par 7 = ligne, reste = colonne. */
     private CelluleDeGrille cellule(int position) {
         return plateau.getCellule(position / PlateauDeJeu.NB_COLONNES, position % PlateauDeJeu.NB_COLONNES);
     }
