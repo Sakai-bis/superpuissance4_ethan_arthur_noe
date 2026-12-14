@@ -35,4 +35,9 @@ public class Joueur {
         return reserve.remove(reserve.size() - 1);
     }
 
+    /** La partie a vérifié que le jeton est de la couleur du joueur. */
+    void remettreEnReserve(Jeton jeton) {
+        reserve.add(jeton);
+    }
+
 }

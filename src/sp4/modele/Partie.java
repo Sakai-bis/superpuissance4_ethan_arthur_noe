@@ -70,6 +70,34 @@ public class Partie {
         return true;
     }
 
+    /** Rend au joueur courant un de ses jetons, même enfoui, et tasse la colonne. */
+    public boolean recupererJeton(int ligne, int colonne) {
+        if (!"en cours".equals(etat)) return false;
+        if (!estJetonDe(ligne, colonne, joueurCourant)) return false;
+
+        Jeton jeton = plateau.retirerJetonEtTasser(ligne, colonne);
+        joueurCourant.remettreEnReserve(jeton);
+        terminerTour();
+        return true;
+    }
+
+    /** Vrai si la cible est dans le plateau et porte un jeton de ce joueur. */
+    private boolean estJetonDe(int ligne, int colonne, Joueur joueur) {
+        if (!plateau.estDansPlateau(ligne, colonne)) return false;
+        CelluleDeGrille cible = plateau.getCellule(ligne, colonne);
+        return cible.estOccupee() && cible.getJeton().getCouleur().equals(joueur.getCouleur());
+    }
+
+    /** Vrai si au moins un jeton de ce joueur est sur le plateau. */
+    private boolean aJetonSurPlateau(Joueur joueur) {
+        for (int l = 0; l < PlateauDeJeu.NB_LIGNES; l++) {
+            for (int c = 0; c < PlateauDeJeu.NB_COLONNES; c++) {
+                if (estJetonDe(l, c, joueur)) return true;
+            }
+        }
+        return false;
+    }
+
     private Joueur adversaire(Joueur j) {
         return j == joueurs[0] ? joueurs[1] : joueurs[0];
     }
@@ -93,7 +121,9 @@ public class Partie {
         }
     }
 
+    /** Vrai si le joueur peut poser ou récupérer un jeton. */
     private boolean peutJouer(Joueur joueur) {
+        if (aJetonSurPlateau(joueur)) return true;          // récupération possible
         if (joueur.getNombreJetons() == 0) return false;
         for (int c = 0; c < PlateauDeJeu.NB_COLONNES; c++) {
             if (plateau.trouverLigneDisponible(c) >= 0) return true;

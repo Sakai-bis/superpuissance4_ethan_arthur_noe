@@ -56,6 +56,7 @@ public class TestJalon2 {
         partie.poserJeton(6);
         MainConsole.afficherPlateau(partie.getPlateau());
         System.out.println(partie.getEtat() + " / " + partie.getGagnant()
-                + "   (attendu au jalon 2 : nulle / null)");
+                + "   (attendu au jalon 2 : nulle / null. Depuis le jalon 4 : en cours / null,"
+                + " car Jaune peut encore récupérer un jeton, cf. p. 2)");
     }
 }

@@ -44,15 +44,17 @@ public class MainConsole {
         while (partie.getEtat().equals("en cours")) {
             afficherPlateau(partie.getPlateau());
             afficherSituation(partie);
-            int colonne = lireEntier(clavier, "Colonne (1 à 7) : ", 1, PlateauDeJeu.NB_COLONNES) - 1;
-            // On mémorise la cellule d'arrivée avant l'appel pour annoncer une absorption
-            PlateauDeJeu plateau = partie.getPlateau();
-            int ligne = plateau.trouverLigneDisponible(colonne);
-            boolean trouNoir = ligne >= 0 && plateau.getCellule(ligne, colonne).aTrouNoir();
-            if (!partie.poserJeton(colonne)) {
+            int action = lireEntier(clavier, "Action (1 = poser, 2 = récupérer) : ", 1, 2);
+            boolean accepte;
+            if (action == 1) {
+                accepte = poser(clavier, partie);
+            } else {
+                int ligne = lireEntier(clavier, "Ligne (1 à 6) : ", 1, PlateauDeJeu.NB_LIGNES) - 1;
+                int colonne = lireEntier(clavier, "Colonne (1 à 7) : ", 1, PlateauDeJeu.NB_COLONNES) - 1;
+                accepte = partie.recupererJeton(ligne, colonne);
+            }
+            if (!accepte) {
                 System.out.println("Coup refusé, rejouez.");
-            } else if (trouNoir) {
-                System.out.println("Le jeton est tombé dans un trou noir !");
             }
         }
 
@@ -63,6 +65,20 @@ public class MainConsole {
         } else {
             System.out.println("Match nul.");
         }
+    }
+
+    /** Demande une colonne et pose. Annonce une absorption par un trou noir. */
+    private static boolean poser(Scanner clavier, Partie partie) {
+        int colonne = lireEntier(clavier, "Colonne (1 à 7) : ", 1, PlateauDeJeu.NB_COLONNES) - 1;
+        // On mémorise la cellule d'arrivée avant l'appel
+        PlateauDeJeu plateau = partie.getPlateau();
+        int ligne = plateau.trouverLigneDisponible(colonne);
+        boolean trouNoir = ligne >= 0 && plateau.getCellule(ligne, colonne).aTrouNoir();
+        boolean accepte = partie.poserJeton(colonne);
+        if (accepte && trouNoir) {
+            System.out.println("Le jeton est tombé dans un trou noir !");
+        }
+        return accepte;
     }
 
     private static void afficherSituation(Partie partie) {

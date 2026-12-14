@@ -30,6 +30,13 @@ public class CelluleDeGrille {
         this.jeton = jeton;
     }
 
+    /** Libère la cellule occupée et renvoie le jeton qui s'y trouvait. */
+    Jeton retirerJeton() {
+        Jeton retire = jeton;
+        jeton = null;
+        return retire;
+    }
+
     public boolean aTrouNoir() {
         return trouNoir;
     }
