@@ -1,5 +1,7 @@
 package sp4.modele;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Random;
 
 public class Partie {
@@ -16,6 +18,24 @@ public class Partie {
         joueurCourant = hasard.nextBoolean() ? joueurs[0] : joueurs[1];
         gagnant = null;
         etat = "en cours";
+        placerEffets(hasard);
+    }
+
+    /** Numérote les 42 positions, les mélange et place un trou noir sur les cinq premières. */
+    private void placerEffets(Random hasard) {
+        ArrayList<Integer> positions = new ArrayList<>();
+        for (int i = 0; i < PlateauDeJeu.NB_LIGNES * PlateauDeJeu.NB_COLONNES; i++) {
+            positions.add(i);
+        }
+        Collections.shuffle(positions, hasard);
+        for (int k = 0; k < 5; k++) {
+            cellule(positions.get(k)).placerTrouNoir();
+        }
+    }
+
+    /** Position numérotée : quotient par 7 = ligne, reste = colonne. */
+    private CelluleDeGrille cellule(int position) {
+        return plateau.getCellule(position / PlateauDeJeu.NB_COLONNES, position % PlateauDeJeu.NB_COLONNES);
     }
 
     public PlateauDeJeu getPlateau() { return plateau; }
@@ -40,7 +60,12 @@ public class Partie {
         if (ligne < 0) return false;
 
         Jeton jeton = joueurCourant.retirerJetonReserve();
-        plateau.getCellule(ligne, colonne).placerJeton(jeton);
+        CelluleDeGrille arrivee = plateau.getCellule(ligne, colonne);
+        if (arrivee.aTrouNoir()) {
+            arrivee.retirerTrouNoir();       // le jeton est absorbé, on l'écarte
+        } else {
+            arrivee.placerJeton(jeton);
+        }
         terminerTour();
         return true;
     }

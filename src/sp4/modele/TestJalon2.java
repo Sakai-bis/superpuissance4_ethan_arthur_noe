@@ -23,6 +23,7 @@ public class TestJalon2 {
 
         // Gagner verticalement (p. 13) : colonnes publiques 1, 2, 1, 2, 1, 2, 1
         Partie partie = new Partie("Alice", "Bob", new Random(0));
+        TestJalon3.effacerEffets(partie.getPlateau());   // depuis le jalon 3
         for (int colonne : new int[]{0, 1, 0, 1, 0, 1, 0}) {
             partie.poserJeton(colonne);
         }
@@ -33,6 +34,7 @@ public class TestJalon2 {
 
         // Reconnaître le match nul (p. 13)
         partie = new Partie("Alice", "Bob", new Random(0));
+        TestJalon3.effacerEffets(partie.getPlateau());
         String[] grille = {          // de la ligne 6 à la ligne 1
             "JJRRJJR",
             "RRJJRRJ",

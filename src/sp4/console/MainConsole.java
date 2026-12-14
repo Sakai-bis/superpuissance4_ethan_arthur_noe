@@ -21,6 +21,8 @@ public class MainConsole {
                 CelluleDeGrille cellule = plateau.getCellule(ligne, colonne);
                 if (cellule.estOccupee()) {
                     System.out.print(cellule.getJeton().getCouleur().equals("rouge") ? "R " : "J ");
+                } else if (cellule.aTrouNoir()) {
+                    System.out.print("@ ");
                 } else {
                     System.out.print(". ");
                 }
@@ -43,8 +45,14 @@ public class MainConsole {
             afficherPlateau(partie.getPlateau());
             afficherSituation(partie);
             int colonne = lireEntier(clavier, "Colonne (1 à 7) : ", 1, PlateauDeJeu.NB_COLONNES) - 1;
+            // On mémorise la cellule d'arrivée avant l'appel pour annoncer une absorption
+            PlateauDeJeu plateau = partie.getPlateau();
+            int ligne = plateau.trouverLigneDisponible(colonne);
+            boolean trouNoir = ligne >= 0 && plateau.getCellule(ligne, colonne).aTrouNoir();
             if (!partie.poserJeton(colonne)) {
                 System.out.println("Coup refusé, rejouez.");
+            } else if (trouNoir) {
+                System.out.println("Le jeton est tombé dans un trou noir !");
             }
         }
 

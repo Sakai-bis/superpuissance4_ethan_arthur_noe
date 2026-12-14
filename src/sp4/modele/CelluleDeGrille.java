@@ -11,9 +11,11 @@ package sp4.modele;
 public class CelluleDeGrille {
 
     private Jeton jeton;
+    private boolean trouNoir;
 
     public CelluleDeGrille() {
         jeton = null;
+        trouNoir = false;
     }
 
     public Jeton getJeton() {
@@ -26,5 +28,17 @@ public class CelluleDeGrille {
 
     void placerJeton(Jeton jeton) {
         this.jeton = jeton;
+    }
+
+    public boolean aTrouNoir() {
+        return trouNoir;
+    }
+
+    void placerTrouNoir() {
+        trouNoir = true;
+    }
+
+    void retirerTrouNoir() {
+        trouNoir = false;
     }
 }
