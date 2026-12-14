@@ -40,7 +40,7 @@ public class PlateauDeJeu {
         }
         return -1;                                
     }
-}
+
     
 public boolean aAlignement(String couleur) {
 
@@ -90,4 +90,5 @@ public boolean aAlignement(String couleur) {
     }
 
     return false;
+}
 }
