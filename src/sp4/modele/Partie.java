@@ -68,7 +68,6 @@ public class Partie {
         }
     }
 
-    /** À ce jalon : le joueur peut-il poser un jeton ? (à étendre aux jalons 4 et 5) */
     private boolean peutJouer(Joueur joueur) {
         if (joueur.getNombreJetons() == 0) return false;
         for (int c = 0; c < PlateauDeJeu.NB_COLONNES; c++) {
