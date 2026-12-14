@@ -13,10 +13,12 @@ public class Joueur {
     private final String nom;
     private final String couleur;
     private final ArrayList<Jeton> reserve = new ArrayList<>();
+    private int nombreDesintegrateurs;
 
     public Joueur(String nom, String couleur) {
         this.nom = nom;
         this.couleur = couleur;
+        nombreDesintegrateurs = 0;
         for (int i = 0; i < 24; i++) {
             reserve.add(new Jeton(couleur));
         }
@@ -40,4 +42,16 @@ public class Joueur {
         reserve.add(jeton);
     }
 
+    public int getNombreDesintegrateurs() {
+        return nombreDesintegrateurs;
+    }
+
+    void gagnerDesintegrateur() {
+        nombreDesintegrateurs++;
+    }
+
+    /** La partie a vérifié que le stock est positif. */
+    void depenserDesintegrateur() {
+        nombreDesintegrateurs--;
+    }
 }

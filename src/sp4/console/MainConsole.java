@@ -22,7 +22,9 @@ public class MainConsole {
                 if (cellule.estOccupee()) {
                     System.out.print(cellule.getJeton().getCouleur().equals("rouge") ? "R " : "J ");
                 } else if (cellule.aTrouNoir()) {
-                    System.out.print("@ ");
+                    System.out.print("@ ");          // priorité sur un bonus caché
+                } else if (cellule.aDesintegrateur()) {
+                    System.out.print("D ");
                 } else {
                     System.out.print(". ");
                 }
@@ -44,14 +46,19 @@ public class MainConsole {
         while (partie.getEtat().equals("en cours")) {
             afficherPlateau(partie.getPlateau());
             afficherSituation(partie);
-            int action = lireEntier(clavier, "Action (1 = poser, 2 = récupérer) : ", 1, 2);
+            boolean bonus = partie.getJoueurCourant().getNombreDesintegrateurs() > 0;
+            int action = bonus
+                    ? lireEntier(clavier, "Action (1 = poser, 2 = récupérer, 3 = désintégrer) : ", 1, 3)
+                    : lireEntier(clavier, "Action (1 = poser, 2 = récupérer) : ", 1, 2);
             boolean accepte;
             if (action == 1) {
                 accepte = poser(clavier, partie);
             } else {
                 int ligne = lireEntier(clavier, "Ligne (1 à 6) : ", 1, PlateauDeJeu.NB_LIGNES) - 1;
                 int colonne = lireEntier(clavier, "Colonne (1 à 7) : ", 1, PlateauDeJeu.NB_COLONNES) - 1;
-                accepte = partie.recupererJeton(ligne, colonne);
+                accepte = action == 2
+                        ? partie.recupererJeton(ligne, colonne)
+                        : partie.desintegrerJeton(ligne, colonne);
             }
             if (!accepte) {
                 System.out.println("Coup refusé, rejouez.");
@@ -74,9 +81,13 @@ public class MainConsole {
         PlateauDeJeu plateau = partie.getPlateau();
         int ligne = plateau.trouverLigneDisponible(colonne);
         boolean trouNoir = ligne >= 0 && plateau.getCellule(ligne, colonne).aTrouNoir();
+        boolean bonus = ligne >= 0 && plateau.getCellule(ligne, colonne).aDesintegrateur();
         boolean accepte = partie.poserJeton(colonne);
         if (accepte && trouNoir) {
             System.out.println("Le jeton est tombé dans un trou noir !");
+        }
+        if (accepte && bonus) {
+            System.out.println("Désintégrateur ramassé !");
         }
         return accepte;
     }
@@ -85,8 +96,10 @@ public class MainConsole {
         Joueur j = partie.getJoueurCourant();
         Joueur rouge = partie.getJoueur("rouge");
         Joueur jaune = partie.getJoueur("jaune");
-        System.out.println("À " + j.getNom() + " (" + j.getCouleur() + ") de jouer. Réserves : rouge "
-                + rouge.getNombreJetons() + ", jaune " + jaune.getNombreJetons());
+        System.out.println("Rouge (" + rouge.getNom() + ") : " + rouge.getNombreJetons() + " jetons, "
+                + rouge.getNombreDesintegrateurs() + " désintégrateur(s). Jaune (" + jaune.getNom() + ") : "
+                + jaune.getNombreJetons() + " jetons, " + jaune.getNombreDesintegrateurs() + " désintégrateur(s).");
+        System.out.println("À " + j.getNom() + " (" + j.getCouleur() + ") de jouer.");
     }
 
     /** Redemande tant que la saisie n'est pas un entier entre min et max. */

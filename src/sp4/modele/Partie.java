@@ -21,7 +21,11 @@ public class Partie {
         placerEffets(hasard);
     }
 
-    /** Numérote les 42 positions, les mélange et place un trou noir sur les cinq premières. */
+    /**
+     * Numérote les 42 positions et les mélange. Les cinq premières reçoivent un
+     * trou noir, dont les deux premières un bonus caché. Les trois suivantes
+     * (indices 5 à 7), donc sans trou noir, reçoivent les bonus visibles.
+     */
     private void placerEffets(Random hasard) {
         ArrayList<Integer> positions = new ArrayList<>();
         for (int i = 0; i < PlateauDeJeu.NB_LIGNES * PlateauDeJeu.NB_COLONNES; i++) {
@@ -30,6 +34,9 @@ public class Partie {
         Collections.shuffle(positions, hasard);
         for (int k = 0; k < 5; k++) {
             cellule(positions.get(k)).placerTrouNoir();
+        }
+        for (int k : new int[]{0, 1, 5, 6, 7}) {
+            cellule(positions.get(k)).placerDesintegrateur();
         }
     }
 
@@ -61,6 +68,10 @@ public class Partie {
 
         Jeton jeton = joueurCourant.retirerJetonReserve();
         CelluleDeGrille arrivee = plateau.getCellule(ligne, colonne);
+        if (arrivee.aDesintegrateur()) {     // vérifié indépendamment du trou noir
+            arrivee.retirerDesintegrateur();
+            joueurCourant.gagnerDesintegrateur();
+        }
         if (arrivee.aTrouNoir()) {
             arrivee.retirerTrouNoir();       // le jeton est absorbé, on l'écarte
         } else {
@@ -77,6 +88,18 @@ public class Partie {
 
         Jeton jeton = plateau.retirerJetonEtTasser(ligne, colonne);
         joueurCourant.remettreEnReserve(jeton);
+        terminerTour();
+        return true;
+    }
+
+    /** Dépense un bonus pour détruire un jeton adverse, puis tasse la colonne. */
+    public boolean desintegrerJeton(int ligne, int colonne) {
+        if (!"en cours".equals(etat)) return false;
+        if (joueurCourant.getNombreDesintegrateurs() <= 0) return false;
+        if (!estJetonDe(ligne, colonne, adversaire(joueurCourant))) return false;
+
+        joueurCourant.depenserDesintegrateur();
+        plateau.retirerJetonEtTasser(ligne, colonne);   // le jeton détruit ne revient dans aucune réserve
         terminerTour();
         return true;
     }
@@ -121,9 +144,10 @@ public class Partie {
         }
     }
 
-    /** Vrai si le joueur peut poser ou récupérer un jeton. */
+    /** Vrai si le joueur peut poser, récupérer ou désintégrer un jeton. */
     private boolean peutJouer(Joueur joueur) {
         if (aJetonSurPlateau(joueur)) return true;          // récupération possible
+        if (joueur.getNombreDesintegrateurs() > 0 && aJetonSurPlateau(adversaire(joueur))) return true;
         if (joueur.getNombreJetons() == 0) return false;
         for (int c = 0; c < PlateauDeJeu.NB_COLONNES; c++) {
             if (plateau.trouverLigneDisponible(c) >= 0) return true;

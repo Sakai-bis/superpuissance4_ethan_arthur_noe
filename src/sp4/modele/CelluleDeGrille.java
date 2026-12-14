@@ -12,10 +12,12 @@ public class CelluleDeGrille {
 
     private Jeton jeton;
     private boolean trouNoir;
+    private boolean desintegrateur;
 
     public CelluleDeGrille() {
         jeton = null;
         trouNoir = false;
+        desintegrateur = false;
     }
 
     public Jeton getJeton() {
@@ -47,5 +49,18 @@ public class CelluleDeGrille {
 
     void retirerTrouNoir() {
         trouNoir = false;
+    }
+
+    /** Vrai si un bonus est présent, y compris caché derrière un trou noir. */
+    public boolean aDesintegrateur() {
+        return desintegrateur;
+    }
+
+    void placerDesintegrateur() {
+        desintegrateur = true;
+    }
+
+    void retirerDesintegrateur() {
+        desintegrateur = false;
     }
 }

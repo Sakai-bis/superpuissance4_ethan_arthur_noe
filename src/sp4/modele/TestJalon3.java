@@ -12,6 +12,7 @@ public class TestJalon3 {
         for (int l = 0; l < PlateauDeJeu.NB_LIGNES; l++) {
             for (int c = 0; c < PlateauDeJeu.NB_COLONNES; c++) {
                 p.getCellule(l, c).retirerTrouNoir();
+                p.getCellule(l, c).retirerDesintegrateur();
             }
         }
     }
