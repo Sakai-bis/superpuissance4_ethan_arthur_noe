@@ -27,4 +27,17 @@ public class CelluleDeGrille {
     void placerJeton(Jeton jeton) {
         this.jeton = jeton;
     }
+    private boolean trouNoir;
+
+public boolean aTrouNoir() {
+    return trouNoir;
+}
+
+void placerTrouNoir() {
+    trouNoir = true;
+}
+
+void retirerTrouNoir() {
+    trouNoir = false;
+}
 }
