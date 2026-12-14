@@ -51,9 +51,9 @@ public boolean aAlignement(String couleur) {
         {1, -1}   // diagonale descendante
     };
 
-    for (int ligne = 0; ligne < 6 ; ligne++) {
+    for (int ligne = 0; ligne < NB_LIGNES; ligne++) {
 
-        for (int colonne = 0; colonne < 7; colonne++) {
+        for (int colonne = 0; colonne < NB_COLONNES; colonne++) {
 
             CelluleDeGrille cellule = cellules[ligne][colonne];
 
