@@ -1,6 +1,9 @@
 package sp4.modele;
 
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Partie {
     private final Joueur[] joueurs = new Joueur[2];
@@ -16,6 +19,7 @@ public class Partie {
         joueurCourant = hasard.nextBoolean() ? joueurs[0] : joueurs[1];
         gagnant = null;
         etat = "en cours";
+        placerEffets(hasard);
     }
 
     public PlateauDeJeu getPlateau() { return plateau; }
@@ -44,6 +48,18 @@ public class Partie {
         terminerTour();
         return true;
     }
+    
+    private void placerEffets(Random hasard) {
+    List<Integer> positions = new ArrayList<>();
+    for (int i = 0; i < PlateauDeJeu.NB_LIGNES * PlateauDeJeu.NB_COLONNES; i++) {
+        positions.add(i);
+    }
+    Collections.shuffle(positions, hasard);
+    for (int k = 0; k < 5; k++) {
+        int p = positions.get(k);
+        plateau.getCellule(p / PlateauDeJeu.NB_COLONNES, p % PlateauDeJeu.NB_COLONNES).placerTrouNoir();
+    }
+}
 
     private Joueur adversaire(Joueur j) {
         return j == joueurs[0] ? joueurs[1] : joueurs[0];
