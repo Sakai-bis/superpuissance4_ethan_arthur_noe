@@ -344,17 +344,17 @@ public class FenetreJeu extends javax.swing.JFrame {
         String rouge=champRouge.getText().trim();
 String jaune=champJaune.getText().trim();
 if(rouge.isEmpty()||jaune.isEmpty()){
-javax.swing.JOptionPane.showMessageDialog(this,"Saisissezdeuxnoms.");
+javax.swing.JOptionPane.showMessageDialog(this,"Saisissez deux noms.");
 return;
 }
- partie = sp4.modele.FabriqueTest.sansEffets(rouge, jaune); 
+partie = new Partie(rouge, jaune, new java.util.Random()); 
 construireGrille(partie.getPlateau());
 champRouge.setEditable(false);
 champJaune.setEditable(false);
 btnDemarrer.setEnabled(false);
 panneauJoueurs.setVisible(true);
 panneauPartie.setVisible(true);
-txtMessage.setText("Lapartiecommence.");
+txtMessage.setText("La partie commence.");
 rafraichirAffichage();
     }//GEN-LAST:event_btnDemarrerActionPerformed
 
