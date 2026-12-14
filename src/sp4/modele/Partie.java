@@ -7,13 +7,12 @@ public class Partie {
     private final PlateauDeJeu plateau;
     private Joueur joueurCourant;
     private Joueur gagnant;
-    private String etat;   // "en cours", "victoire" ou "nulle"
+    private String etat; 
 
     public Partie(String nomRouge, String nomJaune, Random hasard) {
         plateau = new PlateauDeJeu();
         joueurs[0] = new Joueur(nomRouge, "rouge");
         joueurs[1] = new Joueur(nomJaune, "jaune");
-        // Le premier tirage décide du premier joueur : vrai = Rouge, faux = Jaune
         joueurCourant = hasard.nextBoolean() ? joueurs[0] : joueurs[1];
         gagnant = null;
         etat = "en cours";
@@ -33,7 +32,6 @@ public class Partie {
 
     public Joueur getGagnant() { return gagnant; }
 
-    /** Reçoit un indice interne de colonne (0 à 6). Renvoie false en cas de refus, sans rien modifier. */
     public boolean poserJeton(int colonne) {
         if (!"en cours".equals(etat)) return false;
         if (!plateau.estDansPlateau(0, colonne)) return false;
