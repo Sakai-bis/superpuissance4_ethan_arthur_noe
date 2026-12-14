@@ -12,6 +12,8 @@ package sp4.ihm;
 public class MainGraphique {
 
     public static void main(String[] args) {
+        System.out.println(CelluleGraphique.class.getResource(
+                "/images/celluleVide.png") != null);
         javax.swing.SwingUtilities.invokeLater(
                 () -> new FenetreJeu().setVisible(true));
     }

@@ -4,6 +4,13 @@
  */
 package sp4.ihm;
 
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import sp4.modele.PlateauDeJeu;
+import sp4.modele.Partie;
+import sp4.modele.Joueur;
+import sp4.modele.CelluleDeGrille;
+
 /**
  *
  * @author Surface Pro 7 Plus
@@ -12,6 +19,10 @@ public class FenetreJeu extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
 
+    private Partie partie; // null tant que personne n'a démarré
+    private final JButton[] boutonsPose = new JButton[7];
+    private final CelluleGraphique[][] cases = new CelluleGraphique[6][7];
+
     /**
      * Creates new form FenetreJeu
      */
@@ -19,6 +30,35 @@ public class FenetreJeu extends javax.swing.JFrame {
         initComponents();
         panneauJoueurs.setVisible(false);
         panneauPartie.setVisible(false);
+        creerColonnes();
+        construireGrille(new PlateauDeJeu());
+        pack();
+    }
+
+    private void creerColonnes() {
+        panneauColonnes.setLayout(new GridLayout(1, 7));
+        for (int c = 0; c < 7; c++) {
+            JButton b = new JButton(String.valueOf(c + 1));
+            boutonsPose[c] = b;
+            b.setEnabled(false);
+            panneauColonnes.add(b);
+        }
+    }
+
+    private void construireGrille(PlateauDeJeu plateau) {
+        panneauGrille.removeAll();
+        panneauGrille.setLayout(new GridLayout(6, 7));
+        for (int l = 5; l >= 0; l--) {
+            for (int c = 0; c < 7; c++) {
+                CelluleGraphique b = new CelluleGraphique(
+                        plateau.getCellule(l, c), l, c);
+                cases[l][c] = b;
+                b.setEnabled(false);
+                panneauGrille.add(b);
+            }
+        }
+        panneauGrille.revalidate();
+        panneauGrille.repaint();
     }
 
     /**
@@ -50,6 +90,8 @@ public class FenetreJeu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Super Puissance 4");
+
+        panneauColonnes.setPreferredSize(new java.awt.Dimension(672, 36));
 
         javax.swing.GroupLayout panneauColonnesLayout = new javax.swing.GroupLayout(panneauColonnes);
         panneauColonnes.setLayout(panneauColonnesLayout);
