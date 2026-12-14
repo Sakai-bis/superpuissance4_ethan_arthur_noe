@@ -6,7 +6,7 @@ package sp4.modele;
 
 /**
  *
- * @author Surface Pro 7 Plus le boss
+ * @author Surface Pro 7 Plus
  */
 public class CelluleDeGrille {
 
@@ -24,10 +24,7 @@ public class CelluleDeGrille {
         return jeton != null;
     }
 
-    // sans modificateur : accessible seulement dans sp4.modele
     void placerJeton(Jeton jeton) {
         this.jeton = jeton;
     }
 }
-    
-

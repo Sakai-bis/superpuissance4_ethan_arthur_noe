@@ -16,8 +16,8 @@ public class PlateauDeJeu {
 
     public PlateauDeJeu() {
         cellules = new CelluleDeGrille[NB_LIGNES][NB_COLONNES];
-        for (int L = 0; L < NB_LIGNES; L++) {
-            for (int c = 0; c < NB_COLONNES; c++) {
+        for (int L = 0; L < NB_LIGNES; L+=1) {
+            for (int c = 0; c < NB_COLONNES; c+=1) {
                 cellules[L][c] = new CelluleDeGrille();  
             }
         }
@@ -33,12 +33,62 @@ public class PlateauDeJeu {
     }
 
     public int trouverLigneDisponible(int colonne) {
-        for (int L = 0; L < NB_LIGNES; L++) {      
+        for (int L = 0; L < NB_LIGNES; L+=1) {      
             if (!cellules[L][colonne].estOccupee()) {
                 return L;
             }
         }
         return -1;                                
     }
-}
+
     
+public boolean aAlignement(String couleur) {
+
+    int[][] directions = {
+        {0, 1},   // horizontal
+        {1, 0},   // vertical
+        {1, 1},   // diagonale montante
+        {1, -1}   // diagonale descendante
+    };
+
+    for (int ligne = 0; ligne < 6 ; ligne++) {
+
+        for (int colonne = 0; colonne < 7; colonne++) {
+
+            CelluleDeGrille cellule = cellules[ligne][colonne];
+
+            if (!cellule.estOccupee()) {
+                continue;
+            }
+
+            if (!cellule.getJeton().getCouleur().equals(couleur)) {
+                continue;
+            }
+
+            for (int[] direction : directions) {
+
+                int compteur = 1;
+
+                int l = ligne + direction[0];
+                int c = colonne + direction[1];
+
+                while (estDansPlateau(l, c)
+                        && cellules[l][c].estOccupee()
+                        && cellules[l][c].getJeton().getCouleur().equals(couleur)) {
+
+                    compteur++;
+
+                    if (compteur >= 4) {
+                        return true;
+                    }
+
+                    l += direction[0];
+                    c += direction[1];
+                }
+            }
+        }
+    }
+
+    return false;
+}
+}
