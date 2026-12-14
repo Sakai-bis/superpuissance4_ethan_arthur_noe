@@ -40,6 +40,8 @@ public class FenetreJeu extends javax.swing.JFrame {
         for (int c = 0; c < 7; c++) {
             JButton b = new JButton(String.valueOf(c + 1));
             boutonsPose[c] = b;
+            final int colonne = c;
+            b.addActionListener(e -> traiterPose(colonne));
             b.setEnabled(false);
             panneauColonnes.add(b);
         }
@@ -53,6 +55,7 @@ public class FenetreJeu extends javax.swing.JFrame {
                 CelluleGraphique b = new CelluleGraphique(
                         plateau.getCellule(l, c), l, c);
                 cases[l][c] = b;
+                 b.addActionListener(e -> traiterCase(b.getLigne(), b.getColonne()));
                 b.setEnabled(false);
                 panneauGrille.add(b);
             }
@@ -60,7 +63,77 @@ public class FenetreJeu extends javax.swing.JFrame {
         panneauGrille.revalidate();
         panneauGrille.repaint();
     }
+ private String stocks(Joueur j) {
+        return j.getNombreJetons() + " jetons / "
+                + j.getNombreDesintegrateurs() + " désintégrateur(s)";
+    }
 
+    private void rafraichirAffichage() {
+        Joueur r = partie.getJoueur("rouge"), j = partie.getJoueur("jaune");
+        lblRouge.setText(r.getNom() + " (rouge)");
+        lblJaune.setText(j.getNom() + " (jaune)");
+        lblStockRouge.setText(stocks(r));
+        lblStockJaune.setText(stocks(j));
+        if ("victoire".equals(partie.getEtat()))
+            lblTour.setText("Victoire de " + partie.getGagnant().getNom());
+        else if ("nulle".equals(partie.getEtat()))
+            lblTour.setText("Match nul");
+        else
+            lblTour.setText("Au tour de " + partie.getJoueurCourant().getNom());
+        for (CelluleGraphique[] rangee : cases)
+            for (CelluleGraphique b : rangee) b.actualiserIcone();
+                actualiserCommandes();
+    }
+     private void traiterPose(int c) {
+        String nom = partie.getJoueurCourant().getNom();
+        boolean ok = partie.poserJeton(c);
+        txtMessage.setText(ok ? nom + " a joué en colonne " + (c + 1)
+                : "Pose refusée.");
+        rafraichirAffichage();
+    }
+
+    private void traiterCase(int l, int c) {
+        Joueur joueur = partie.getJoueurCourant();
+        CelluleDeGrille cible = partie.getPlateau().getCellule(l, c);
+        if (!cible.estOccupee()) return;
+        boolean aSoi = joueur.getCouleur().equals(cible.getJeton().getCouleur());
+        boolean ok;
+        String action;
+        if (aSoi) {
+            ok = partie.recupererJeton(l, c);
+            action = " a récupéré un jeton.";
+        } else {
+            ok = partie.desintegrerJeton(l, c);
+            action = " a désintégré un jeton adverse.";
+        }
+        txtMessage.setText(ok ? joueur.getNom() + action : "Action refusée.");
+        rafraichirAffichage();
+    }
+     private void actualiserCommandes() {
+        boolean enCours = "en cours".equals(partie.getEtat());
+        Joueur j = partie.getJoueurCourant();
+        PlateauDeJeu p = partie.getPlateau();
+        for (int c = 0; c < 7; c++) {
+            boolean poser = enCours && j.getNombreJetons() > 0
+                    && p.trouverLigneDisponible(c) >= 0;
+            boutonsPose[c].setEnabled(poser);
+            for (int l = 0; l < 6; l++) {
+                CelluleDeGrille cellule = p.getCellule(l, c);
+                boolean occupee = cellule.estOccupee();
+                boolean aSoi = occupee && j.getCouleur().equals(
+                        cellule.getJeton().getCouleur());
+                boolean actif = enCours && occupee
+                        && (aSoi || j.getNombreDesintegrateurs() > 0);
+                CelluleGraphique b = cases[l][c];
+                b.setEnabled(actif);
+                b.setCursor(java.awt.Cursor.getPredefinedCursor(actif
+                        ? java.awt.Cursor.HAND_CURSOR : java.awt.Cursor.DEFAULT_CURSOR));
+                String aide = "Ligne " + (l + 1) + ", colonne " + (c + 1);
+                if (actif) aide += aSoi ? " : récupérer" : " : désintégrer";
+                b.setToolTipText(aide);
+            }
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -268,8 +341,21 @@ public class FenetreJeu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDemarrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDemarrerActionPerformed
-        panneauPartie.setVisible(true);
-        txtMessage.setText("Bonjour " + champRouge.getText());
+        String rouge=champRouge.getText().trim();
+String jaune=champJaune.getText().trim();
+if(rouge.isEmpty()||jaune.isEmpty()){
+javax.swing.JOptionPane.showMessageDialog(this,"Saisissezdeuxnoms.");
+return;
+}
+ partie = sp4.modele.FabriqueTest.sansEffets(rouge, jaune); 
+construireGrille(partie.getPlateau());
+champRouge.setEditable(false);
+champJaune.setEditable(false);
+btnDemarrer.setEnabled(false);
+panneauJoueurs.setVisible(true);
+panneauPartie.setVisible(true);
+txtMessage.setText("Lapartiecommence.");
+rafraichirAffichage();
     }//GEN-LAST:event_btnDemarrerActionPerformed
 
     /**
